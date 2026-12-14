@@ -20,16 +20,24 @@ ENTRY = (
     "Sorry; it's finished, and the delay was the only part I improvised."
 )
 
-MAX_CHARS = 280
+MIN_ENTRY_CHARS = 1
+MAX_ENTRY_CHARS = 280
 
 
 def validate_entry(text):
-    """Strict gate check: UTF-8 text, 1-280 chars, one line, not blank."""
+    """Strict gate check: UTF-8 text, 1-280 chars, one line, not blank.
+
+    The length bounds are the named gate constants MIN_ENTRY_CHARS and
+    MAX_ENTRY_CHARS. Leading or trailing whitespace is rejected so the
+    written line is exactly the entry, with nothing padded around it.
+    """
     if not isinstance(text, str):
         return False
     if not text or not text.strip():
         return False
-    if len(text) > MAX_CHARS:
+    if text != text.strip():
+        return False
+    if not MIN_ENTRY_CHARS <= len(text) <= MAX_ENTRY_CHARS:
         return False
     if "\n" in text or "\r" in text:
         return False
